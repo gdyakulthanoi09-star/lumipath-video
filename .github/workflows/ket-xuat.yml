@@ -1,17 +1,21 @@
 # Kết xuất hình video bài học Lumipath trên máy chủ GitHub (miễn phí cho kho riêng tư trong hạn mức phút mỗi tháng).
-# Chỉ dựng hình (bai<N>-raw.mp4); trộn giọng, nhạc, tiếng động làm trên máy chủ dự án bằng ket-xuat-may-chu.sh.
-# Dùng máy Windows để biểu tượng cảm xúc và chữ giống hệt máy chủ dự án.
+# Mỗi bài chạy trên một máy riêng, song song. Chỉ dựng hình (bai<N>-raw.mp4); trộn giọng, nhạc, tiếng động làm trên
+# máy chủ dự án bằng ket-xuat-may-chu.sh. Dùng máy Windows để biểu tượng cảm xúc và chữ giống hệt máy chủ dự án.
 name: ket-xuat
 on:
   workflow_dispatch:
     inputs:
       bai:
-        description: 'Số bài, cách nhau bằng dấu cách (ví dụ: 3 133)'
+        description: 'Danh sách số bài dạng JSON, ví dụ: [3, 133]'
         required: true
 jobs:
   render:
     runs-on: windows-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        n: ${{ fromJSON(inputs.bai) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,11 +27,9 @@ jobs:
         shell: bash
         run: |
           mkdir -p out
-          for n in ${{ inputs.bai }}; do
-            npx remotion render src/index.ts Bai$n out/bai$n-raw.mp4 --crf=16 --gl=angle --concurrency=4 --log=error
-          done
+          npx remotion render src/index.ts Bai${{ matrix.n }} out/bai${{ matrix.n }}-raw.mp4 --crf=16 --gl=angle --concurrency=2 --log=error
       - uses: actions/upload-artifact@v4
         with:
-          name: hinh
-          path: out/*-raw.mp4
+          name: hinh-${{ matrix.n }}
+          path: out/bai${{ matrix.n }}-raw.mp4
           retention-days: 3
