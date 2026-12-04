@@ -61,6 +61,7 @@ import {Bai136Video, TOTAL as TOTAL136} from './scenes/Bai136Video';
 import {Bai139Video, TOTAL as TOTAL139} from './scenes/Bai139Video';
 import {Bai213Video, TOTAL as TOTAL213} from './scenes/Bai213Video';
 import {Bai141Video, TOTAL as TOTAL141} from './scenes/Bai141Video';
+import {Bai151Video, TOTAL as TOTAL151} from './scenes/Bai151Video';
 
 // Each composition accepts format/platform props; metadata sets real dimensions, not a crop.
 const meta = ({props}: {props: {format?: string; platform?: string; duration?: number;timeline?:{duration:number}}}) => {
@@ -126,6 +127,7 @@ export const Root: React.FC = () => <>
   <Composition id="Bai139" component={Bai139Video} durationInFrames={TOTAL139} fps={FPS} width={1920} height={1080} defaultProps={{mcDebug:false}}/>
   <Composition id="Bai213" component={Bai213Video} durationInFrames={TOTAL213} fps={FPS} width={1920} height={1080} defaultProps={{mcDebug:false}}/>
   <Composition id="Bai141" component={Bai141Video} durationInFrames={TOTAL141} fps={FPS} width={1920} height={1080} defaultProps={{mcDebug:false}}/>
+  <Composition id="Bai151" component={Bai151Video} durationInFrames={TOTAL151} fps={FPS} width={1920} height={1080} defaultProps={{mcDebug:false}}/>
   <Composition id="TimelineLaunch" component={(p:TimelineProps)=><TimelineVideo {...p} kind="launch"/>} durationInFrames={FPS*45} fps={FPS} width={1920} height={1080} defaultProps={{...launch,timeline:timelineDefaults.launch}} calculateMetadata={timelineMeta}/>
   <Composition id="TimelineTutorial" component={(p:TimelineProps)=><TimelineVideo {...p} kind="tutorial"/>} durationInFrames={FPS*30} fps={FPS} width={1080} height={1920} defaultProps={{...tutorial,timeline:timelineDefaults.tutorial}} calculateMetadata={timelineMeta}/>
   <Composition id="Main" component={(p:MainProps)=><TimelineLegacy {...p} kind="main"/>} durationInFrames={FPS*20} fps={FPS} width={1920} height={1080} defaultProps={main} calculateMetadata={meta}/>
