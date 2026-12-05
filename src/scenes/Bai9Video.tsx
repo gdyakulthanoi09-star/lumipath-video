@@ -1,6 +1,7 @@
 // Video bài 9 "Viết prompt tiếng Việt": bốn dấu hiệu văn máy, xưng hô, văn mẫu, soát bản nháp; mọi câu trả lời là kết quả chạy thật.
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {The as TheK} from './Kho';
 import {Background, Scene} from '../components/Stage';
 import {C, FONT} from '../lib/tokens';
 import {cl} from '../lib/anim';
@@ -15,7 +16,12 @@ import tlJ from '../timeline9.json';
 
 const vo = voJ as unknown as Vo;
 const tl = tlJ as unknown as Tl;
-const {at, st, en} = makeTimes(vo, tl);
+// Bản 2 (05/12/2026): mã cảnh bản 1 gọi at/st/en theo số cảnh cũ; CU đổi sang số cảnh mới. Cảnh mới dùng at0/st0/en0.
+const {at: at0, st: st0, en: en0} = makeTimes(vo, tl);
+const CU: Record<number, number> = {1: 1, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 17};
+const at = (i: number, w: string, n = 0) => at0(CU[i], w, n);
+const st = (i: number) => st0(CU[i]);
+const en = (i: number) => en0(CU[i]);
 export const TOTAL = fr(tl.total);
 const RED = '#e5484d', TEAL = '#0f9f8f', YEL = '#f2b544', BLU = '#2b7fd4', TIM = '#6a4fd8';
 
@@ -33,7 +39,8 @@ const Dau: React.FC<{a: number; c: string; children: React.ReactNode; size?: num
 const D: React.FC<{children: React.ReactNode; mt?: number}> = ({children, mt = 14}) => <div style={{marginTop: mt}}>{children}</div>;
 const Gach: React.FC<{a: number; children: React.ReactNode}> = ({a, children}) => { const f = useCurrentFrame(); const p = interpolate(f, [a, a + 14], [0, 100], cl); return <span style={{backgroundImage: `linear-gradient(${RED},${RED})`, backgroundRepeat: 'no-repeat', backgroundPosition: '0 58%', backgroundSize: `${p}% 4px`, opacity: 1 - 0.45 * (p / 100)}}>{children}</span>; };
 
-const CHAP = [['Tin nào máy viết?', 1, 1], ['Bốn dấu hiệu', 2, 2], ['Xưng hô', 3, 3], ['Làm mẫu', 4, 5], ['“Tự nhiên”?', 6, 6], ['Văn mẫu', 7, 9], ['Soát nháp', 10, 11], ['Dịch, vùng miền', 12, 13], ['Tự làm', 14, 15]] as const;
+// Bản 2: số cảnh mới (dùng st0/en0)
+const CHAP = [['Tin nào máy viết?', 1, 1], ['Vì sao', 2, 2], ['Bốn dấu hiệu', 3, 3], ['Xưng hô', 4, 4], ['Làm mẫu', 5, 6], ['“Tự nhiên”?', 7, 7], ['Văn mẫu', 8, 10], ['Soát nháp', 11, 12], ['Dịch, vùng miền', 13, 14], ['Tự làm', 15, 17]] as const;
 
 export type VideoProps = {mcDebug?: boolean};
 export const Bai9Video: React.FC<VideoProps> = ({mcDebug = false}) => {
@@ -209,9 +216,42 @@ export const Bai9Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           <Buoc at={st(10) + 4} out={en(11) - 6} n="4" text="Soát bản nháp" />
           <Buoc at={st(12) + 4} out={en(13) - 6} n="5" text="Dịch, vùng miền" />
           <Buoc at={st(14) + 4} out={en(14) - 6} n="✓" text="Đọc to" />
+          {/* CANH-MOI: cảnh 2 của bản 2: vì sao có văn máy */}
+          <Scene from={st0(2)} to={en0(2)}>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 80, textAlign: 'center', opacity: V(f, st0(2) + 4)}}><H1 size={56}>Vì sao có <span style={{color: RED}}>văn máy</span>?</H1></div>
+            <div style={{position: 'absolute', left: 140, right: 140, top: 200, display: 'flex', gap: 28, justifyContent: 'center', fontFamily: FONT}}>
+              {([['👔', 'Sếp', at0(2, 'sếp')], ['🛍️', 'Khách quen', at0(2, 'quen')], ['🧒', 'Em ruột', at0(2, 'ruột')]] as const).map(([ic, t, a]) => (
+                <div key={t} style={{width: 300, padding: '22px 0', borderRadius: 24, background: '#fff', boxShadow: '0 16px 40px rgba(20,40,80,0.10)', textAlign: 'center', opacity: V(f, a), transform: `scale(${S(f, a)})`}}>
+                  <div style={{fontSize: 64}}>{ic}</div><div style={{fontSize: 36, fontWeight: 700, color: C.ink}}>{t}</div><div style={{fontSize: 30, fontWeight: 700, color: RED, marginTop: 4}}>Claude không biết</div>
+                </div>
+              ))}
+            </div>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center', fontFamily: FONT, opacity: V(f, at0(2, 'an'))}}>
+              <div style={{display: 'inline-block', padding: '18px 40px', borderRadius: 20, background: '#fdecec', border: `3px solid ${RED}`}}>
+                <span style={{fontSize: 34, fontWeight: 700, color: C.ink}}>Không dặn → chọn cách an toàn nhất: </span><span style={{fontSize: 34, fontWeight: 800, color: RED}}>trang trọng, từ đệm, “Quý khách”</span>
+              </div>
+            </div>
+            <div style={{position: 'absolute', left: 160, right: 160, top: 640, display: 'flex', gap: 24, justifyContent: 'center', fontFamily: FONT}}>
+              {([['Ai viết?', at0(2, 'viết')], ['Gửi ai?', at0(2, 'gửi')], ['Xưng gì?', at0(2, 'xưng')], ['Gọi gì?', at0(2, 'gọi')]] as const).map(([t, a], i) => (
+                <div key={t} style={{width: 330, padding: '26px 0', borderRadius: 22, background: TEAL, textAlign: 'center', opacity: V(f, a), transform: `translateY(${(1 - V(f, a)) * 30}px)`}}>
+                  <div style={{fontSize: 26, fontWeight: 700, color: 'rgba(255,255,255,0.8)'}}>Câu {i + 1}</div><div style={{fontSize: 42, fontWeight: 800, color: '#fff'}}>{t}</div>
+                </div>
+              ))}
+            </div>
+          </Scene>
+          {/* cảnh 16 của bản 2: áp dụng (ảnh kết quả có xưng hô có sẵn của bài) */}
+          <Scene from={st0(16)} to={en0(16)}>
+            <div style={{position: 'absolute', left: 120, top: 80, opacity: V(f, st0(16) + 4)}}><H1 size={52}>Áp dụng cho <span style={{color: U.teal}}>việc của bạn</span></H1></div>
+            <div style={{position: 'absolute', left: 160, top: 190, width: 760, height: 676, borderRadius: 24, overflow: 'hidden', boxShadow: '0 22px 56px rgba(20,40,80,0.16)', opacity: V(f, st0(16) + 8)}}><Img src={staticFile('bai9/02-ket-qua-co-xung-ho.webp')} style={{width: 760, display: 'block'}} /></div>
+            <div style={{position: 'absolute', left: 1010, right: 100, top: 210, display: 'flex', flexDirection: 'column', gap: 20, fontFamily: FONT}}>
+              {([['1', 'Ghi ba người nhận', 'bạn hay viết nhất', at0(16, 'ghi')], ['2', 'Cách xưng hô', 'với từng người', at0(16, 'xưng')], ['3', 'Lưu 2–3 tin bạn viết', 'làm văn mẫu', at0(16, 'lưu')]] as const).map(([n, t, s2, a]) => (
+                <div key={n} style={{opacity: V(f, a), transform: `translateX(${(1 - V(f, a)) * 40}px)`}}><TheK a={a} c={U.teal} n={n} t={t} s={s2} size={34} ss={26} /></div>
+              ))}
+            </div>
+          </Scene>
           {!mcDebug && <Brand />}
           <PhuDe vo={vo} tl={tl} />
-          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st(a), to: en(b)}))} />
+          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st0(a), to: en0(b)}))} />
         </AbsoluteFill>
       </DebugCtx.Provider>
     </FormatCtx.Provider>

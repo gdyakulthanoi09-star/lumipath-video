@@ -1,6 +1,7 @@
 // Video bài 8 "Viết prompt hiệu quả": thêm từng lớp C-T-R vào một câu, xem Claude bớt bịa; mọi câu trả lời là kết quả chạy thật.
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {The as TheK} from './Kho';
 import {Background, Scene} from '../components/Stage';
 import {C, FONT} from '../lib/tokens';
 import {cl} from '../lib/anim';
@@ -15,7 +16,12 @@ import tlJ from '../timeline8.json';
 
 const vo = voJ as unknown as Vo;
 const tl = tlJ as unknown as Tl;
-const {at, st, en} = makeTimes(vo, tl);
+// Bản 2 (05/12/2026): mã cảnh bản 1 gọi at/st/en theo số cảnh cũ; CU đổi sang số cảnh mới. Cảnh mới dùng at0/st0/en0.
+const {at: at0, st: st0, en: en0} = makeTimes(vo, tl);
+const CU: Record<number, number> = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 16};
+const at = (i: number, w: string, n = 0) => at0(CU[i], w, n);
+const st = (i: number) => st0(CU[i]);
+const en = (i: number) => en0(CU[i]);
 export const TOTAL = fr(tl.total);
 const RED = '#e5484d', TEAL = '#0f9f8f', YEL = '#f2b544';
 
@@ -294,9 +300,19 @@ export const Bai8Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           <Buoc at={st(11) + 4} out={en(11) - 6} n="?" text="Claude hỏi lại" />
           <Buoc at={st(12) + 4} out={en(12) - 6} n="<>" text="Bọc thẻ" />
           <Buoc at={st(13) + 4} out={en(14) - 6} n="✓" text="Tự chấm, rồi bạn kiểm" />
+          {/* CANH-MOI: cảnh 15 của bản 2: áp dụng (ảnh kết quả prompt C-T-R có sẵn của bài) */}
+          <Scene from={st0(15)} to={en0(15)}>
+            <div style={{position: 'absolute', left: 120, top: 80, opacity: V(f, st0(15) + 4)}}><H1 size={52}>Áp dụng cho <span style={{color: U.teal}}>việc của bạn</span></H1></div>
+            <div style={{position: 'absolute', left: 160, top: 190, width: 760, height: 640, borderRadius: 24, overflow: 'hidden', boxShadow: '0 22px 56px rgba(20,40,80,0.16)', opacity: V(f, st0(15) + 8)}}><Img src={staticFile('bai8/02-ket-qua-prompt-c-t-r.webp')} style={{width: 760, display: 'block', transform: `translateY(${-interpolate(f, [st0(15) + 20, en0(15) - 10], [0, 1269 - 640], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}px)`}} /></div>
+            <div style={{position: 'absolute', left: 1010, right: 100, top: 210, display: 'flex', flexDirection: 'column', gap: 20, fontFamily: FONT}}>
+              {([['1', 'Chọn việc hay nhờ nhất', 'trong tuần này', at0(15, 'chọn')], ['2', 'Viết lại đủ ba lớp', 'lưu làm mẫu', at0(15, 'viết')], ['3', 'Bối cảnh dùng nhiều lần', 'đưa vào Instructions', at0(15, 'Bối')]] as const).map(([n, t, s2, a]) => (
+                <div key={n} style={{opacity: V(f, a), transform: `translateX(${(1 - V(f, a)) * 40}px)`}}><TheK a={a} c={U.teal} n={n} t={t} s={s2} size={34} ss={26} /></div>
+              ))}
+            </div>
+          </Scene>
           {!mcDebug && <Brand />}
           <PhuDe vo={vo} tl={tl} />
-          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st(a), to: en(b)}))} />
+          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: name === 'Tự làm' ? st0(15) : st(a), to: en(b)}))} />
         </AbsoluteFill>
       </DebugCtx.Provider>
     </FormatCtx.Provider>
