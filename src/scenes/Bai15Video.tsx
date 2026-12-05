@@ -16,11 +16,17 @@ import tlJ from '../timeline15.json';
 
 const vo = voJ as unknown as Vo;
 const tl = tlJ as unknown as Tl;
-const {at, st, en} = makeTimes(vo, tl);
+// Bản 2 (05/12/2026): mã cảnh bản 1 gọi at/st/en theo số cảnh cũ; CU đổi sang số cảnh mới. Cảnh mới dùng at0/st0/en0.
+const {at: at0, st: st0, en: en0} = makeTimes(vo, tl);
+const CU: Record<number, number> = {1: 1, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 17};
+const at = (i: number, w: string, n = 0) => at0(CU[i], w, n);
+const st = (i: number) => st0(CU[i]);
+const en = (i: number) => en0(CU[i]);
 export const TOTAL = fr(tl.total);
 
 const THU = ['Tiêu đề: Giải pháp kế toán trọn gói giúp doanh nghiệp [Tên công ty khách hàng] tiết kiệm (…)', 'Kính gửi Anh/Chị [Tên người nhận],', 'Em là [Tên của bạn], đại diện [Tên công ty dịch vụ kế toán]. (…)', '• Đội ngũ (…) trên [X] năm kinh nghiệm', '• Chi phí minh bạch, từ [X] đồng/tháng (…)', 'Ưu đãi (…): miễn phí [X] tháng dịch vụ hoặc giảm [X]% (…)', '[Họ và tên] · [Chức vụ] | [Tên công ty] · [Số điện thoại]'];
-const CHAP = [['Khám', 1, 2], ['Nội dung', 3, 4], ['Số liệu', 5, 6], ['Hình thức', 7, 9], ['Trò chuyện', 10, 11], ['Sửa hay làm lại', 12, 13], ['Sổ lỗi', 14, 14], ['Tự làm', 15, 15]] as const;
+// Bản 2: số cảnh mới (dùng st0/en0)
+const CHAP = [['Khám', 1, 3], ['Nội dung', 4, 5], ['Số liệu', 6, 7], ['Hình thức', 8, 10], ['Trò chuyện', 11, 12], ['Sửa hay làm lại', 13, 14], ['Sổ lỗi', 15, 15], ['Tự làm', 16, 17]] as const;
 
 const Nut: React.FC<{x: number; y: number; w: number; a: number; k: number; t: string}> = ({x, y, w, a, k, t}) => { const f = useCurrentFrame(); return <div style={{position: 'absolute', left: x, top: y, width: w, height: 110, boxSizing: 'border-box', borderRadius: 55, background: '#fff', border: '4px solid #c9d1da', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: V(f, a), transform: `scale(${S(f, a)})`}}><H1 size={42} c={f >= k ? '#9aa5b1' : U.ink}><Gach a={k}>{t}</Gach></H1></div>; };
 const Thuoc: React.FC<{y: number; a: number; from: number; c: string; n: number; t: string; s: string}> = ({y, a, from, c, n, t, s}) => { const f = useCurrentFrame(); return <div style={{position: 'absolute', left: 1090, top: y, width: 710, height: 128, boxSizing: 'border-box', borderRadius: 64, overflow: 'hidden', background: '#fff', boxShadow: '0 16px 40px rgba(20,40,80,0.14)', display: 'flex', alignItems: 'center', opacity: V(f, from) * (0.25 + 0.75 * V(f, a)), transform: `scale(${1 + 0.04 * (V(f, a) - V(f, a + 12))})`}}><div style={{width: 120, height: '100%', background: c, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}><H1 size={58} c="#fff">{n}</H1></div><div style={{padding: '0 28px'}}><H1 size={38} c={c}>{t}</H1><Nho size={28} c={U.ink}>{s}</Nho></div></div>; };
@@ -158,9 +164,38 @@ export const Bai15Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           <Buoc at={st(10) + 4} out={en(11) - 6} n="3" text="Trò chuyện" />
           <Buoc at={st(12) + 4} out={en(13) - 6} n="↻" text="Sửa hay làm lại" />
           <Buoc at={st(14) + 4} out={en(14) - 6} n="📕" text="Sổ lỗi" />
+          {/* CANH-MOI: cảnh 2 của bản 2: ba đầu vào */}
+          <Scene from={st0(2)} to={en0(2)}>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 90, textAlign: 'center', opacity: V(f, st0(2) + 4)}}><H1 size={56}>Câu trả lời đến từ <span style={{color: TEAL}}>ba thứ</span></H1></div>
+            <div style={{position: 'absolute', left: 140, top: 220, width: 900, display: 'flex', flexDirection: 'column', gap: 22, fontFamily: FONT}}>
+              {([['📝', 'Lời yêu cầu bạn viết', BLU, at0(2, 'yêu')], ['💬', 'Những gì đã nói trước đó', TIM, at0(2, 'nói')], ['🧠', 'Model đang dùng', CAM, at0(2, 'model')]] as const).map(([ic, t, c, a]) => (
+                <div key={t} style={{display: 'flex', alignItems: 'center', gap: 26, padding: '22px 30px', borderRadius: 24, background: '#fff', borderLeft: `12px solid ${c}`, boxShadow: '0 16px 40px rgba(20,40,80,0.10)', opacity: V(f, a), transform: `translateX(${(1 - V(f, a)) * -40}px)`}}>
+                  <div style={{fontSize: 64}}>{ic}</div><div style={{fontSize: 42, fontWeight: 800, color: c}}>{t}</div>
+                </div>
+              ))}
+            </div>
+            <div style={{position: 'absolute', left: 1080, top: 330, fontSize: 110, color: '#9aa5b4', opacity: V(f, at0(2, 'model') + 8)}}>→</div>
+            <div style={{position: 'absolute', left: 1240, top: 300, width: 540, padding: '34px 0', borderRadius: 28, background: TEAL, textAlign: 'center', fontFamily: FONT, opacity: V(f, at0(2, 'model') + 8), transform: `scale(${S(f, at0(2, 'model') + 8)})`}}>
+              <div style={{fontSize: 80}}>📄</div><div style={{fontSize: 46, fontWeight: 800, color: '#fff'}}>Câu trả lời</div>
+            </div>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 690, textAlign: 'center', fontFamily: FONT, opacity: V(f, at0(2, 'gõ')), transform: `translateY(${(1 - V(f, at0(2, 'gõ'))) * 30}px)`}}>
+              <div style={{display: 'inline-block', padding: '18px 40px', borderRadius: 22, background: '#fdecec', border: `4px solid ${RED}`}}>
+                <span style={{fontSize: 38, fontWeight: 800, color: RED}}>Gõ lại y nguyên </span><span style={{fontSize: 36, fontWeight: 700, color: '#16181d'}}>= không đổi thứ nào → kết quả chẳng khác</span>
+              </div>
+            </div>
+          </Scene>
+          {/* cảnh 16 của bản 2: áp dụng */}
+          <Scene from={st0(16)} to={en0(16)}>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 90, textAlign: 'center', opacity: V(f, st0(16) + 4)}}><H1 size={56}>Áp dụng cho <span style={{color: U.teal}}>việc của bạn</span></H1></div>
+            <div style={{position: 'absolute', left: 420, right: 420, top: 230, display: 'flex', flexDirection: 'column', gap: 24, fontFamily: FONT}}>
+              {([['1', 'Chép ba câu sửa', 'vào Bộ công cụ của bạn', U.teal, at0(16, 'chép')], ['2', 'Sửa hai lần vẫn chưa được?', 'dừng sửa tiếp trong cuộc này', CAM, at0(16, 'sửa', 1)], ['3', 'Mở cuộc mới', 'với yêu cầu đã viết lại', U.teal, at0(16, 'mở')]] as const).map(([n, t, s2, c, a]) => (
+                <div key={n} style={{opacity: V(f, a), transform: `translateX(${(1 - V(f, a)) * 40}px)`}}><The a={a} c={c} n={n} t={t} s={s2} size={40} ss={30} /></div>
+              ))}
+            </div>
+          </Scene>
           {!mcDebug && <Brand />}
           <PhuDe vo={vo} tl={tl} />
-          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st(a), to: en(b)}))} />
+          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st0(a), to: en0(b)}))} />
         </AbsoluteFill>
       </DebugCtx.Provider>
     </FormatCtx.Provider>

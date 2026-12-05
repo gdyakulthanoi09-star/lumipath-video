@@ -1,6 +1,7 @@
 // Video bài 10 "Làm việc với file, tìm web và kết nối": ba cửa đưa dữ liệu vào Claude; email giấu lệnh; kết quả chạy thật.
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {The as TheK} from './Kho';
 import {Background, Scene} from '../components/Stage';
 import {C, FONT} from '../lib/tokens';
 import {cl} from '../lib/anim';
@@ -15,7 +16,12 @@ import tlJ from '../timeline10.json';
 
 const vo = voJ as unknown as Vo;
 const tl = tlJ as unknown as Tl;
-const {at, st, en} = makeTimes(vo, tl);
+// Bản 2 (05/12/2026): mã cảnh bản 1 gọi at/st/en theo số cảnh cũ; CU đổi sang số cảnh mới. Cảnh mới dùng at0/st0/en0.
+const {at: at0, st: st0, en: en0} = makeTimes(vo, tl);
+const CU: Record<number, number> = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 14, 14: 15, 15: 17};
+const at = (i: number, w: string, n = 0) => at0(CU[i], w, n);
+const st = (i: number) => st0(CU[i]);
+const en = (i: number) => en0(CU[i]);
 export const TOTAL = fr(tl.total);
 const RED = '#e5484d', TEAL = '#0f9f8f', YEL = '#f2b544', BLU = '#2b7fd4', TIM = '#6a4fd8';
 
@@ -48,7 +54,8 @@ const Thu: React.FC<{x: number; y: number; w: number; at: number; lo: number; si
 const Anh: React.FC<{src: string; y?: number}> = ({src, y = 0}) => <div style={{position: 'absolute', inset: 0, background: '#fff'}}><Img src={staticFile('bai10/' + src)} style={{position: 'absolute', left: 0, top: y, width: 1440, height: 900}} /></div>;
 const D: React.FC<{children: React.ReactNode; mt?: number}> = ({children, mt = 14}) => <div style={{marginTop: mt}}>{children}</div>;
 
-const CHAP = [['Email lạ', 1, 1], ['Ba cửa', 2, 2], ['Đưa file', 3, 5], ['Hỏi tài liệu', 6, 6], ['Nhận file', 7, 8], ['Tìm web', 9, 11], ['Kết nối', 12, 12], ['Giữ chìa khóa', 13, 14], ['Tự làm', 15, 15]] as const;
+// Bản 2: số cảnh mới (dùng st0/en0)
+const CHAP = [['Email lạ', 1, 1], ['Ba cửa', 2, 2], ['Đưa file', 3, 5], ['Hỏi tài liệu', 6, 6], ['Nhận file', 7, 8], ['Tìm web', 9, 11], ['Kết nối', 12, 13], ['Giữ chìa khóa', 14, 15], ['Tự làm', 16, 17]] as const;
 const BANG = [['19/10', '2.600.000', '2.623.000'], ['20/10', '3.356.000', '2.004.000'], ['21/10', '3.072.000', '2.670.000'], ['22/10', '2.868.000', '2.495.000'], ['23/10', '3.044.000', ''], ['24/10', '3.169.000', '2.612.000'], ['25/10', '3.664.000', '1.709.000'], ['2.508.000', '', '']];
 
 export type VideoProps = {mcDebug?: boolean};
@@ -212,9 +219,40 @@ export const Bai10Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           <Buoc at={st(9) + 4} out={en(11) - 6} n="2" text="Cửa hai: web" />
           <Buoc at={st(12) + 4} out={en(12) - 6} n="3" text="Cửa ba: kết nối" />
           <Buoc at={st(13) + 4} out={en(14) - 6} n="!" text="Giữ chìa khóa" />
+          {/* CANH-MOI: cảnh 13 của bản 2: ứng dụng tương tác (chưa có đoạn quay CB10-B4: dùng ảnh trang Connectors có sẵn + thẻ chữ) */}
+          <Scene from={st0(13)} to={en0(13)}>
+            <div style={{position: 'absolute', left: 120, top: 80, opacity: V(f, st0(13) + 4)}}><H1 size={52}>Mở <span style={{color: TIM}}>ứng dụng</span> ngay trong cuộc trò chuyện</H1></div>
+            <div style={{position: 'absolute', left: 120, top: 190, width: 900, height: 600, borderRadius: 24, overflow: 'hidden', background: '#fff', boxShadow: '0 22px 56px rgba(20,40,80,0.16)', opacity: V(f, st0(13) + 8)}}><Img src={staticFile('bai10/connectors.jpg')} style={{position: 'absolute', width: 1350, left: -375, top: -255}} /></div>
+            <div style={{position: 'absolute', left: 1090, right: 100, top: 200, display: 'flex', flexDirection: 'column', gap: 20, fontFamily: FONT}}>
+              {([['1', 'Connectors Directory', 'menu + → Connectors', at0(13, 'Directory')], ['2', 'Tìm nhãn Interactive', 'ứng dụng mở được trong chat', at0(13, 'Interactive')], ['3', 'Sửa trực tiếp', 'hoặc nhờ Claude làm', at0(13, 'sửa')]] as const).map(([n, t, s2, a]) => (
+                <div key={n} style={{opacity: V(f, a), transform: `translateX(${(1 - V(f, a)) * 40}px)`}}><TheK a={a} c={TIM} n={n} t={t} s={s2} size={34} ss={26} /></div>
+              ))}
+              <div style={{display: 'flex', gap: 14, marginTop: 6}}>
+                {([['Canva', at0(13, 'Canva')], ['Figma', at0(13, 'Figma')], ['Slack', at0(13, 'Slack')]] as const).map(([t, a]) => <div key={t} style={{padding: '10px 26px', borderRadius: 999, background: '#efebfb', border: `3px solid ${TIM}`, fontSize: 32, fontWeight: 800, color: TIM, opacity: V(f, a), transform: `scale(${S(f, a)})`}}>{t}</div>)}
+              </div>
+            </div>
+            <div style={{position: 'absolute', left: 120, top: 810, fontFamily: FONT, fontSize: 22, color: '#7a8596', opacity: V(f, st0(13) + 8)}}>Ảnh trang Connectors của bài 10. Danh sách ứng dụng có nhãn Interactive thay đổi theo thời gian.</div>
+          </Scene>
+          {/* cảnh 16 của bản 2: áp dụng, chọn đúng cửa */}
+          <Scene from={st0(16)} to={en0(16)}>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 80, textAlign: 'center', opacity: V(f, st0(16) + 4)}}><H1 size={52}>Câu bạn hay tra <span style={{color: U.teal}}>nằm ở đâu</span>?</H1></div>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 210, display: 'flex', gap: 40, justifyContent: 'center', fontFamily: FONT}}>
+              {([['📄', 'Trong file', 'Đưa file', TEAL, at0(16, 'file')], ['🌐', 'Trên web', 'Tìm web', BLU, at0(16, 'web')], ['🔌', 'Trong ứng dụng', 'Kết nối', TIM, at0(16, 'ứng')]] as const).map(([ic, t, d, c, a]) => (
+                <div key={t} style={{width: 420, padding: '30px 0', borderRadius: 26, background: '#fff', borderTop: `8px solid ${c}`, boxShadow: '0 16px 40px rgba(20,40,80,0.10)', textAlign: 'center', opacity: V(f, a), transform: `scale(${S(f, a)})`}}>
+                  <div style={{fontSize: 80}}>{ic}</div><div style={{fontSize: 42, fontWeight: 800, color: C.ink, marginTop: 6}}>{t}</div><div style={{fontSize: 32, fontWeight: 700, color: c, marginTop: 6}}>→ {d}</div>
+                </div>
+              ))}
+            </div>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 600, textAlign: 'center', fontFamily: FONT, opacity: V(f, at0(16, 'chọn'))}}>
+              <div style={{display: 'inline-block', padding: '16px 44px', borderRadius: 999, background: U.teal}}><span style={{fontSize: 40, fontWeight: 800, color: '#fff'}}>Chọn đúng cửa</span></div>
+            </div>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 710, textAlign: 'center', fontFamily: FONT, opacity: V(f, at0(16, 'nối'))}}>
+              <span style={{fontSize: 36, fontWeight: 700, color: C.ink}}>🔒 Chỉ nối ứng dụng bạn <span style={{color: RED}}>thật sự cần</span></span>
+            </div>
+          </Scene>
           {!mcDebug && <Brand />}
           <PhuDe vo={vo} tl={tl} />
-          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st(a), to: en(b)}))} />
+          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st0(a), to: en0(b)}))} />
         </AbsoluteFill>
       </DebugCtx.Provider>
     </FormatCtx.Provider>

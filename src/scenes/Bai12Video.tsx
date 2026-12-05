@@ -1,6 +1,7 @@
 // Video bài 12 "Cho Claude nghĩ kỹ hơn": đo ba việc ở ba mức nỗ lực; đọc giả định, đưa số thật, phản biện. Kết quả chạy thật.
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {The as TheK} from './Kho';
 import {Background, Scene} from '../components/Stage';
 import {FONT} from '../lib/tokens';
 import {cl} from '../lib/anim';
@@ -16,7 +17,12 @@ import tlJ from '../timeline12.json';
 
 const vo = voJ as unknown as Vo;
 const tl = tlJ as unknown as Tl;
-const {at, st, en} = makeTimes(vo, tl);
+// Bản 2 (05/12/2026): mã cảnh bản 1 gọi at/st/en theo số cảnh cũ; CU đổi sang số cảnh mới. Cảnh mới dùng at0/st0/en0.
+const {at: at0, st: st0, en: en0} = makeTimes(vo, tl);
+const CU: Record<number, number> = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 16};
+const at = (i: number, w: string, n = 0) => at0(CU[i], w, n);
+const st = (i: number) => st0(CU[i]);
+const en = (i: number) => en0(CU[i]);
 export const TOTAL = fr(tl.total);
 
 const DongHo: React.FC<{x: number; y: number; a: number; s: number; c: string; t: string; size?: number}> = ({x, y, a, s, c, t, size = 250}) => {
@@ -174,9 +180,21 @@ export const Bai12Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           <Buoc at={st(8) + 4} out={en(9) - 6} n="3" text="Đề bài trước" />
           <Buoc at={st(10) + 4} out={en(12) - 6} n="4" text="Giả định" />
           <Buoc at={st(13) + 4} out={en(14) - 6} n="5" text="Phản biện" />
+          {/* CANH-MOI: cảnh 15 của bản 2: áp dụng (ảnh menu mức nỗ lực có sẵn của bài) */}
+          <Scene from={st0(15)} to={en0(15)}>
+            <div style={{position: 'absolute', left: 120, top: 80, opacity: V(f, st0(15) + 4)}}><H1 size={52}>Áp dụng cho <span style={{color: U.teal}}>việc của bạn</span></H1></div>
+            <div style={{position: 'absolute', left: 120, top: 200, width: 860, height: 420, borderRadius: 24, overflow: 'hidden', background: '#fff', boxShadow: '0 22px 56px rgba(20,40,80,0.16)', opacity: V(f, st0(15) + 8)}}>
+              <Img src={staticFile('bai12/menu.jpg')} style={{position: 'absolute', width: 1584, left: -726, top: -561}} />
+            </div>
+            <div style={{position: 'absolute', left: 1060, right: 100, top: 200, display: 'flex', flexDirection: 'column', gap: 20, fontFamily: FONT}}>
+              {([['1', 'Liệt kê 5 việc', 'bạn hay giao Claude', at0(15, 'liệt')], ['2', 'Xếp từng việc', 'để mặc định hay dùng High', at0(15, 'xếp')], ['3', 'Trước khi tăng mức', 'đề đã đủ C-T-R chưa?', at0(15, 'trước')]] as const).map(([n, t, s2, a]) => (
+                <div key={n} style={{opacity: V(f, a), transform: `translateX(${(1 - V(f, a)) * 40}px)`}}><TheK a={a} c={U.teal} n={n} t={t} s={s2} size={34} ss={26} /></div>
+              ))}
+            </div>
+          </Scene>
           {!mcDebug && <Brand />}
           <PhuDe vo={vo} tl={tl} />
-          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st(a), to: en(b)}))} />
+          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: name === 'Tự làm' ? st0(15) : st(a), to: en(b)}))} />
         </AbsoluteFill>
       </DebugCtx.Provider>
     </FormatCtx.Provider>

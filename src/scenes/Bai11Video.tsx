@@ -1,6 +1,7 @@
 // Video bài 11 "Claude với Excel và số liệu": hơn năm triệu đi đâu; công thức thật; dọn bảng nhập tay; rà công thức; kết quả chạy thật.
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {The as TheK} from './Kho';
 import {Background, Scene} from '../components/Stage';
 import {C, FONT} from '../lib/tokens';
 import {cl} from '../lib/anim';
@@ -15,7 +16,12 @@ import tlJ from '../timeline11.json';
 
 const vo = voJ as unknown as Vo;
 const tl = tlJ as unknown as Tl;
-const {at, st, en} = makeTimes(vo, tl);
+// Bản 2 (05/12/2026): mã cảnh bản 1 gọi at/st/en theo số cảnh cũ; CU đổi sang số cảnh mới. Cảnh mới dùng at0/st0/en0.
+const {at: at0, st: st0, en: en0} = makeTimes(vo, tl);
+const CU: Record<number, number> = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 10, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 17};
+const at = (i: number, w: string, n = 0) => at0(CU[i], w, n);
+const st = (i: number) => st0(CU[i]);
+const en = (i: number) => en0(CU[i]);
 export const TOTAL = fr(tl.total);
 const RED = '#e5484d', TEAL = '#0f9f8f', YEL = '#f2b544', BLU = '#2b7fd4', TIM = '#6a4fd8', XL = '#1d7a46';
 const vnd = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -45,7 +51,8 @@ const DL = [['ngay', 'chi_nhanh', 'san_pham', 'so_luong', 'don_gia', 'thanh_tien
 const NK = [['Dòng', 'Cột', 'Giá trị cũ', 'Giá trị mới', 'Lý do'], ['4', 'Chi nhánh', 'Q3', 'Quận 3', 'Thống nhất tên'], ['6', 'Ngày', '6/10/2026', '06/10/2026', 'Đủ dd/mm/yyyy'], ['6', 'Chi nhánh', 'quận 3', 'Quận 3', 'Thống nhất tên'], ['11', 'Chi nhánh', 'TĐ', 'Thủ Đức', 'Thống nhất tên'], ['12', 'Tiền (đồng)', '990k', '990000', '“k” = nghìn đồng'], ['16', 'Tiền (đồng)', '5.460.000', '5460000', 'Bỏ dấu chấm'], ['…', '', '', '', '']];
 const CP = [['Khoản', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Cả quý'], ['Thuê mặt bằng', '18.000.000', '18.000.000', '18.000.000', '=SUM(B2:D2)'], ['Lương', '42.000.000', '43.500.000', '45.000.000', '=SUM(B3:D3)'], ['Nguyên liệu', '27.300.000', '29.150.000', '31.200.000', '=SUM(B4:C4)'], ['Điện nước', '4.100.000', '4.650.000', '4.300.000', '=SUM(B5:D5)'], ['Quảng cáo', '5.000.000', '6.500.000', '7.200.000', '18.200.000'], ['Giao hàng', '3.200.000', '3.350.000', '3.900.000', '=SUM(B7:D7)'], ['Tổng', '=SUM(B2:B7)', '=SUM(C2:C6)', '=SUM(D2:D7)', '=SUM(E2:E7)']];
 
-const CHAP = [['Năm triệu đi đâu?', 1, 1], ['Chuẩn bị', 2, 2], ['Hỏi số liệu', 3, 5], ['Công thức thật', 6, 8], ['Bảng bẩn', 9, 10], ['Dọn kỹ', 11, 12], ['Rà công thức', 13, 13], ['Kiểm ba lớp', 14, 14], ['Tự làm', 15, 15]] as const;
+// Bản 2: số cảnh mới (dùng st0/en0)
+const CHAP = [['Năm triệu đi đâu?', 1, 1], ['Chuẩn bị', 2, 2], ['Hỏi số liệu', 3, 5], ['Công thức thật', 6, 8], ['Biểu đồ', 9, 9], ['Bảng bẩn', 10, 11], ['Dọn kỹ', 12, 13], ['Rà công thức', 14, 14], ['Kiểm ba lớp', 15, 15], ['Tự làm', 16, 17]] as const;
 
 export type VideoProps = {mcDebug?: boolean};
 export const Bai11Video: React.FC<VideoProps> = ({mcDebug = false}) => {
@@ -223,9 +230,40 @@ export const Bai11Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           <Buoc at={st(9) + 4} out={en(12) - 6} n="3" text="Dọn bảng nhập tay" />
           <Buoc at={st(13) + 4} out={en(13) - 6} n="4" text="Rà công thức" />
           <Buoc at={st(14) + 4} out={en(14) - 6} n="✓" text="Kiểm ba lớp" />
+          {/* CANH-MOI: cảnh 9 của bản 2: biểu đồ (chưa có đoạn quay CB11-B1: dùng ảnh biểu đồ thật của bài) */}
+          <Scene from={st0(9)} to={en0(9)}>
+            <div style={{position: 'absolute', left: 120, top: 80, opacity: V(f, st0(9) + 4)}}><H1 size={52}>Xem nhanh bằng <span style={{color: TEAL}}>biểu đồ</span></H1></div>
+            <div style={{position: 'absolute', left: 120, top: 180, width: 800, height: 705, borderRadius: 24, overflow: 'hidden', background: '#fff', boxShadow: '0 22px 56px rgba(20,40,80,0.16)', opacity: V(f, st0(9) + 8)}}>
+              <Img src={staticFile('bai11/03-bieu-do.webp')} style={{position: 'absolute', width: 2016, left: -1218, top: -70}} />
+              <div style={{position: 'absolute', left: 140, top: 664, width: 610, height: 46, borderRadius: 10, border: `4px solid ${RED}`, opacity: V(f, at0(9, 'kiểm'))}} />
+            </div>
+            <div style={{position: 'absolute', left: 120, top: 898, fontFamily: FONT, fontSize: 22, color: '#7a8596', opacity: V(f, st0(9) + 8)}}>Ảnh của bài: biểu đồ trong file Claude tạo (Sonnet 5.5).</div>
+            <div style={{position: 'absolute', left: 1000, right: 100, top: 190, display: 'flex', flexDirection: 'column', gap: 20, fontFamily: FONT}}>
+              {([['1', 'Nhờ vẽ biểu đồ', 'ngay trong câu trả lời', at0(9, 'vẽ')], ['2', 'Bấm, kéo xem được', 'xem nhanh từng cột', at0(9, 'bấm')], ['3', 'Muốn giữ lại', 'lưu thành Artifact', at0(9, 'lưu')]] as const).map(([n, t, s2, a]) => (
+                <div key={n} style={{opacity: V(f, a), transform: `translateX(${(1 - V(f, a)) * 40}px)`}}><TheK a={a} c={TEAL} n={n} t={t} s={s2} size={34} ss={26} /></div>
+              ))}
+              <div style={{marginTop: 10, padding: '20px 26px', borderRadius: 22, background: '#fdecec', border: `4px solid ${RED}`, opacity: V(f, at0(9, 'kiểm')), transform: `scale(${S(f, at0(9, 'kiểm'))})`}}>
+                <div style={{fontSize: 36, fontWeight: 800, color: RED}}>Đẹp vẫn phải kiểm số</div>
+                <div style={{fontSize: 27, fontWeight: 600, color: '#16181d', marginTop: 6}}>Trục ngày ra “46314…” thay vì 19/10</div>
+              </div>
+            </div>
+          </Scene>
+          {/* cảnh 16 của bản 2: áp dụng (ảnh file có công thức thật của bài) */}
+          <Scene from={st0(16)} to={en0(16)}>
+            <div style={{position: 'absolute', left: 120, top: 80, opacity: V(f, st0(16) + 4)}}><H1 size={52}>Áp dụng cho <span style={{color: U.teal}}>việc của bạn</span></H1></div>
+            <div style={{position: 'absolute', left: 120, top: 200, width: 800, height: 360, borderRadius: 24, overflow: 'hidden', background: '#fff', boxShadow: '0 22px 56px rgba(20,40,80,0.16)', opacity: V(f, st0(16) + 8)}}>
+              <Img src={staticFile('bai11/02-file-excel-cong-thuc.webp')} style={{position: 'absolute', width: 2016, left: -1218, top: -168}} />
+            </div>
+            <div style={{position: 'absolute', left: 120, top: 580, fontFamily: FONT, fontSize: 22, color: '#7a8596', opacity: V(f, st0(16) + 8)}}>Ảnh của bài: file doanh số có công thức thật.</div>
+            <div style={{position: 'absolute', left: 1000, right: 100, top: 200, display: 'flex', flexDirection: 'column', gap: 20, fontFamily: FONT}}>
+              {([['1', 'Chọn một bảng', 'bạn làm mỗi tuần', at0(16, 'chọn')], ['2', 'Ghi trước 2 con số', 'biết chắc, làm đáp án kiểm', at0(16, 'ghi')], ['3', 'File có công thức thật', 'lần sau chỉ thay dữ liệu', at0(16, 'file')]] as const).map(([n, t, s2, a]) => (
+                <div key={n} style={{opacity: V(f, a), transform: `translateX(${(1 - V(f, a)) * 40}px)`}}><TheK a={a} c={U.teal} n={n} t={t} s={s2} size={34} ss={26} /></div>
+              ))}
+            </div>
+          </Scene>
           {!mcDebug && <Brand />}
           <PhuDe vo={vo} tl={tl} />
-          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st(a), to: en(b)}))} />
+          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st0(a), to: en0(b)}))} />
         </AbsoluteFill>
       </DebugCtx.Provider>
     </FormatCtx.Provider>

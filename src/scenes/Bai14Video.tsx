@@ -1,6 +1,6 @@
 // Video bài 14 "Chọn model, gói và giữ hạn mức": token mỗi lượt, đo ba model, gói, Usage, thói quen giữ lượt. Kết quả chạy thật.
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Background, Scene} from '../components/Stage';
 import {FONT} from '../lib/tokens';
 import {cl} from '../lib/anim';
@@ -16,14 +16,20 @@ import tlJ from '../timeline14.json';
 
 const vo = voJ as unknown as Vo;
 const tl = tlJ as unknown as Tl;
-const {at, st, en} = makeTimes(vo, tl);
+// Bản 2 (05/12/2026): mã cảnh bản 1 gọi at/st/en theo số cảnh cũ; CU đổi sang số cảnh mới. Cảnh mới dùng at0/st0/en0.
+const {at: at0, st: st0, en: en0} = makeTimes(vo, tl);
+const CU: Record<number, number> = {1: 1, 2: 2, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 17};
+const at = (i: number, w: string, n = 0) => at0(CU[i], w, n);
+const st = (i: number) => st0(CU[i]);
+const en = (i: number) => en0(CU[i]);
 export const TOTAL = fr(tl.total);
 
 const DOC = [947, 2058, 2955, 3805, 6258, 6588, 8153, 8772, 9473, 10234];
 const so = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 const TIN: [string, string][] = [['Nồi này nhiêu tiền shop?', 'HỎI GIÁ'], ['Lấy em 2 cái màu đen nha, ship về Bình Thạnh', 'ĐẶT HÀNG'], ['Đơn em đặt thứ 2 sao giờ chưa thấy gì hết', 'GIAO HÀNG'], ['Máy mới xài 3 bữa đã rò nước, shop tính sao', 'KHIẾU NẠI'], ['Shop có tuyển cộng tác viên không', 'KHÁC'], ['Mua 5 cái có bớt không', 'HỎI GIÁ'], ['Giao Đà Lạt mất mấy ngày', 'GIAO HÀNG'], ['Chốt cho chị combo 3 món hồi nãy', 'ĐẶT HÀNG'], ['Giao trễ 4 ngày mà không ai báo một tiếng (…)', 'KHIẾU NẠI'], ['Cái chảo hôm bữa quảng cáo giờ còn sale không', 'HỎI GIÁ'], ['Đổi địa chỉ nhận qua Quận 7 được không (…)', 'GIAO HÀNG'], ['Cảm ơn shop, nồi xài ngon lắm', 'KHÁC']];
 const MAU: Record<string, string> = {'HỎI GIÁ': BLU, 'ĐẶT HÀNG': TEAL, 'GIAO HÀNG': CAM, 'KHIẾU NẠI': RED, 'KHÁC': '#7a8594'};
-const CHAP = [['Hết lượt?', 1, 2], ['Đo ba model', 3, 6], ['Cách chọn', 7, 7], ['Gói', 8, 9], ['Hạn mức', 10, 11], ['Giữ lượt', 12, 14], ['Tự làm', 15, 15]] as const;
+// Bản 2: số cảnh mới (dùng st0/en0)
+const CHAP = [['Hết lượt?', 1, 2], ['Chọn xe', 3, 3], ['Đo ba model', 4, 7], ['Cách chọn', 8, 8], ['Gói', 9, 10], ['Hạn mức', 11, 12], ['Giữ lượt', 13, 15], ['Tự làm', 16, 17]] as const;
 
 // Đường đi: thẳng hoặc vòng vèo, vẽ dần.
 const Duong: React.FC<{y: number; a: number; len: number; c: string; vong?: boolean}> = ({y, a, len, c, vong}) => {
@@ -180,9 +186,37 @@ export const Bai14Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           <Buoc at={st(8) + 4} out={en(9) - 6} n="3" text="Chọn gói" />
           <Buoc at={st(10) + 4} out={en(11) - 6} n="4" text="Hạn mức" />
           <Buoc at={st(12) + 4} out={en(14) - 6} n="5" text="Giữ lượt" />
+          {/* CANH-MOI: cảnh 3 của bản 2: model như chọn xe */}
+          <Scene from={st0(3)} to={en0(3)}>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 90, textAlign: 'center', opacity: V(f, st0(3) + 4)}}><H1 size={56}>Dễ nhớ: model như <span style={{color: TEAL}}>chọn xe</span></H1></div>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 230, display: 'flex', gap: 40, justifyContent: 'center', fontFamily: FONT}}>
+              {([['🛵', 'Xe máy', 'Việc nhỏ: nhanh, rẻ', TEAL, at0(3, 'máy')], ['🚗', 'Ô tô', 'Việc vừa', BLU, at0(3, 'máy') + 12], ['🚚', 'Xe tải', 'Việc nặng mới cần', CAM, at0(3, 'tải')]] as const).map(([ic, t, d, c, a]) => (
+                <div key={t} style={{width: 420, padding: '30px 0', borderRadius: 26, background: '#fff', borderTop: `8px solid ${c}`, boxShadow: '0 16px 40px rgba(20,40,80,0.10)', textAlign: 'center', opacity: V(f, a), transform: `scale(${S(f, a)})`}}>
+                  <div style={{fontSize: 100}}>{ic}</div><div style={{fontSize: 46, fontWeight: 800, color: '#16181d', marginTop: 6}}>{t}</div><div style={{fontSize: 32, fontWeight: 700, color: c, marginTop: 6}}>{d}</div>
+                </div>
+              ))}
+            </div>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 660, textAlign: 'center', fontFamily: FONT, opacity: V(f, at0(3, 'Gói')), transform: `translateY(${(1 - V(f, at0(3, 'Gói'))) * 30}px)`}}>
+              <div style={{display: 'inline-block', padding: '20px 44px', borderRadius: 24, background: '#fff', border: `4px solid ${TIM}`}}>
+                <span style={{fontSize: 40, fontWeight: 800, color: TIM}}>Gói = thuê bao: </span><span style={{fontSize: 38, fontWeight: 700, color: '#16181d'}}>có những xe nào, đi được bao nhiêu</span>
+              </div>
+            </div>
+          </Scene>
+          {/* cảnh 16 của bản 2: áp dụng (ảnh trang Usage có sẵn của bài) */}
+          <Scene from={st0(16)} to={en0(16)}>
+            <div style={{position: 'absolute', left: 120, top: 80, opacity: V(f, st0(16) + 4)}}><H1 size={52}>Áp dụng cho <span style={{color: U.teal}}>việc của bạn</span></H1></div>
+            <div style={{position: 'absolute', left: 120, top: 200, width: 880, height: 341, borderRadius: 24, overflow: 'hidden', background: '#fff', boxShadow: '0 22px 56px rgba(20,40,80,0.16)', opacity: V(f, st0(16) + 8)}}>
+              <Img src={staticFile('bai14/02.jpg')} style={{position: 'absolute', width: 1584, left: -462, top: -110}} />
+            </div>
+            <div style={{position: 'absolute', left: 1060, right: 100, top: 200, display: 'flex', flexDirection: 'column', gap: 20, fontFamily: FONT}}>
+              {([['1', 'Ghi 5 việc hay giao', 'việc của chính bạn', at0(16, 'ghi')], ['2', 'Đánh dấu từng việc', 'đi xe máy hay cần ô tô', at0(16, 'đánh')], ['3', 'Theo dõi Usage 1 tuần', 'rồi mới quyết định nâng gói', at0(16, 'Usage')]] as const).map(([n, t, s2, a]) => (
+                <div key={n} style={{opacity: V(f, a), transform: `translateX(${(1 - V(f, a)) * 40}px)`}}><The a={a} c={U.teal} n={n} t={t} s={s2} size={34} ss={26} /></div>
+              ))}
+            </div>
+          </Scene>
           {!mcDebug && <Brand />}
           <PhuDe vo={vo} tl={tl} />
-          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st(a), to: en(b)}))} />
+          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st0(a), to: en0(b)}))} />
         </AbsoluteFill>
       </DebugCtx.Provider>
     </FormatCtx.Provider>

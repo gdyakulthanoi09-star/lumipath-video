@@ -1,6 +1,6 @@
 // Video bài 13 "Memory và hướng dẫn cá nhân": hai tin nhắc nợ, Instructions, dạy giọng, bộ nhớ. Kết quả chạy thật.
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Background, Scene} from '../components/Stage';
 import {FONT} from '../lib/tokens';
 import {cl} from '../lib/anim';
@@ -16,7 +16,12 @@ import tlJ from '../timeline13.json';
 
 const vo = voJ as unknown as Vo;
 const tl = tlJ as unknown as Tl;
-const {at, st, en} = makeTimes(vo, tl);
+// Bản 2 (05/12/2026): mã cảnh bản 1 gọi at/st/en theo số cảnh cũ; CU đổi sang số cảnh mới. Cảnh mới dùng at0/st0/en0.
+const {at: at0, st: st0, en: en0} = makeTimes(vo, tl);
+const CU: Record<number, number> = {1: 1, 2: 2, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 11: 13, 12: 14, 13: 15, 14: 16, 15: 18};
+const at = (i: number, w: string, n = 0) => at0(CU[i], w, n);
+const st = (i: number) => st0(CU[i]);
+const en = (i: number) => en0(CU[i]);
 export const TOTAL = fr(tl.total);
 
 const Tin: React.FC<{x: number; y: number; w: number; at: number; c: string; ten: React.ReactNode; size?: number; dx?: number; children: React.ReactNode; e?: string}> = ({x, y, w, at: a, c, ten, size = 37, dx = 0, children, e = '💬'}) => {
@@ -25,7 +30,8 @@ const Tin: React.FC<{x: number; y: number; w: number; at: number; c: string; ten
 };
 const LUON = ['thật ngắn', 'chi tiết từng bước', 'có bảng', 'tóm tắt 3 dòng', '3 phương án', 'câu hỏi gợi mở', 'ví dụ thực phẩm', 'mục Rủi ro', 'mục Bước tiếp theo', 'giọng vui vẻ', 'trang trọng', 'ghi nguồn', 'có biểu tượng', 'không biểu tượng', 'kèm tiếng Anh'];
 const GIU = new Set([0, 10, 13, 14]);
-const CHAP = [['Hai tin nhắn', 1, 1], ['Hai chỗ nhớ', 2, 2], ['Instructions', 3, 5], ['Đừng nhồi', 6, 7], ['Dạy giọng', 8, 9], ['Memory', 10, 12], ['Để ở đâu?', 13, 14], ['Tự làm', 15, 15]] as const;
+// Bản 2: số cảnh mới (dùng st0/en0)
+const CHAP = [['Hai tin nhắn', 1, 1], ['Hai chỗ nhớ', 2, 3], ['Instructions', 4, 6], ['Đừng nhồi', 7, 8], ['Dạy giọng', 9, 10], ['Memory', 11, 14], ['Để ở đâu?', 15, 16], ['Tự làm', 17, 18]] as const;
 
 export type VideoProps = {mcDebug?: boolean};
 export const Bai13Video: React.FC<VideoProps> = ({mcDebug = false}) => {
@@ -156,9 +162,47 @@ export const Bai13Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           <Buoc at={st(8) + 4} out={en(9) - 6} n="2" text="Dạy giọng" />
           <Buoc at={st(10) + 4} out={en(12) - 6} n="3" text="Memory" />
           <Buoc at={st(13) + 4} out={en(14) - 6} n="?" text="Để ở đâu" />
+          {/* CANH-MOI: cảnh 3 của bản 2: tờ dặn dò / cuốn sổ */}
+          <Scene from={st0(3)} to={en0(3)}>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 90, textAlign: 'center', opacity: V(f, st0(3) + 4)}}><H1 size={56}>Dễ nhớ</H1></div>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 230, display: 'flex', gap: 60, justifyContent: 'center', fontFamily: FONT}}>
+              {([['📝', 'Instructions', 'Tờ dặn dò', 'dán ở bàn trợ lý', 'lần nào cũng đọc', TEAL, at0(3, 'Instructions'), at0(3, 'đọc')], ['📒', 'Memory', 'Cuốn sổ', 'trợ lý tự ghi về bạn', 'bạn mở ra sửa được', TIM, at0(3, 'Memory'), at0(3, 'sửa')]] as const).map(([ic, k, t, d1, d2, c, a, b]) => (
+                <div key={k} style={{width: 640, padding: '36px 40px', borderRadius: 30, background: '#fff', borderTop: `10px solid ${c}`, boxShadow: '0 18px 46px rgba(20,40,80,0.12)', opacity: V(f, a), transform: `scale(${S(f, a)})`}}>
+                  <div style={{display: 'flex', alignItems: 'center', gap: 26}}><div style={{fontSize: 96}}>{ic}</div><div><div style={{fontSize: 34, fontWeight: 700, color: c}}>{k}</div><div style={{fontSize: 56, fontWeight: 800, color: '#16181d'}}>= {t}</div></div></div>
+                  <div style={{fontSize: 36, fontWeight: 600, color: '#3a4250', marginTop: 24}}>{d1}</div>
+                  <div style={{display: 'inline-block', marginTop: 16, padding: '8px 22px', borderRadius: 999, background: c, color: '#fff', fontSize: 32, fontWeight: 800, opacity: V(f, b)}}>{d2}</div>
+                </div>
+              ))}
+            </div>
+          </Scene>
+          {/* cảnh 12 của bản 2: bộ nhớ theo chủ đề (chưa có đoạn quay CB13-B2: dùng ảnh Settings có sẵn của bài) */}
+          <Scene from={st0(12)} to={en0(12)}>
+            <div style={{position: 'absolute', left: 120, top: 80, opacity: V(f, st0(12) + 4)}}><H1 size={52}>Bộ nhớ chia <span style={{color: TIM}}>theo chủ đề</span></H1></div>
+            <div style={{position: 'absolute', left: 120, top: 200, width: 880, height: 396, borderRadius: 24, overflow: 'hidden', background: '#fff', boxShadow: '0 22px 56px rgba(20,40,80,0.16)', opacity: V(f, st0(12) + 8)}}>
+              <Img src={staticFile('bai13/mem.jpg')} style={{position: 'absolute', width: 1584, left: -462, top: -363}} />
+            </div>
+            <div style={{position: 'absolute', left: 120, top: 612, fontFamily: FONT, fontSize: 22, color: '#7a8596', opacity: V(f, st0(12) + 8)}}>Ảnh của bài: Settings → Your Claude → Memory.</div>
+            <div style={{position: 'absolute', left: 1060, right: 100, top: 200, display: 'flex', flexDirection: 'column', gap: 20, fontFamily: FONT}}>
+              {([['1', 'Bấm Manage', 'ở dòng Your memory', at0(12, 'Manage')], ['2', 'Chọn một chủ đề', 'đọc, sửa hoặc xóa', at0(12, 'chọn')], ['3', 'Chủ đề nhạy cảm', 'như sức khỏe: không lưu, trừ khi bạn tự bật', at0(12, 'nhạy')]] as const).map(([n, t, s2, a]) => (
+                <div key={n} style={{opacity: V(f, a), transform: `translateX(${(1 - V(f, a)) * 40}px)`}}><The a={a} c={TIM} n={n} t={t} s={s2} size={34} ss={26} /></div>
+              ))}
+            </div>
+          </Scene>
+          {/* cảnh 17 của bản 2: áp dụng */}
+          <Scene from={st0(17)} to={en0(17)}>
+            <div style={{position: 'absolute', left: 120, top: 80, opacity: V(f, st0(17) + 4)}}><H1 size={52}>Áp dụng cho <span style={{color: U.teal}}>việc của bạn</span></H1></div>
+            <div style={{position: 'absolute', left: 120, top: 200, width: 880, height: 380, borderRadius: 24, overflow: 'hidden', background: '#fff', boxShadow: '0 22px 56px rgba(20,40,80,0.16)', opacity: V(f, st0(17) + 8)}}>
+              <Img src={staticFile('bai13/ins.jpg')} style={{position: 'absolute', width: 1584, left: -462, top: -100}} />
+            </div>
+            <div style={{position: 'absolute', left: 1060, right: 100, top: 200, display: 'flex', flexDirection: 'column', gap: 20, fontFamily: FONT}}>
+              {([['1', 'Viết 5 dòng Instructions', 'cho việc chính', at0(17, 'viết')], ['2', 'Mở Manage', 'xóa chủ đề đã cũ', at0(17, 'Manage')], ['3', 'Việc khách cần giữ kín', 'tắt Memory trước tin đầu tiên', at0(17, 'tắt')]] as const).map(([n, t, s2, a]) => (
+                <div key={n} style={{opacity: V(f, a), transform: `translateX(${(1 - V(f, a)) * 40}px)`}}><The a={a} c={U.teal} n={n} t={t} s={s2} size={34} ss={26} /></div>
+              ))}
+            </div>
+          </Scene>
           {!mcDebug && <Brand />}
           <PhuDe vo={vo} tl={tl} />
-          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st(a), to: en(b)}))} />
+          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st0(a), to: en0(b)}))} />
         </AbsoluteFill>
       </DebugCtx.Provider>
     </FormatCtx.Provider>

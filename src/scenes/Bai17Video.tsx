@@ -16,7 +16,12 @@ import tlJ from '../timeline17.json';
 
 const vo = voJ as unknown as Vo;
 const tl = tlJ as unknown as Tl;
-const {at, st, en} = makeTimes(vo, tl);
+// Bản 2 (05/12/2026): mã cảnh bản 1 gọi at/st/en theo số cảnh cũ; CU đổi sang số cảnh mới. Cảnh mới dùng at0/st0/en0.
+const {at: at0, st: st0, en: en0} = makeTimes(vo, tl);
+const CU: Record<number, number> = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 16};
+const at = (i: number, w: string, n = 0) => at0(CU[i], w, n);
+const st = (i: number) => st0(CU[i]);
+const en = (i: number) => en0(CU[i]);
 export const TOTAL = fr(tl.total);
 
 const O = [['A', 'Giao hẳn', 'Sai ít hại · kiểm được', TEAL], ['B', 'Chỉ lấy ý tưởng', 'Sai ít hại · khó kiểm', BLU], ['C', 'Giao nháp, soát kỹ', 'Sai hại nhiều · kiểm được', CAM], ['D', 'Giữ lại', 'Sai hại nhiều · khó kiểm', RED]] as const;
@@ -162,9 +167,18 @@ export const Bai17Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           <Buoc at={st(8) + 4} out={en(9) - 6} n="2" text="Làm vòng" />
           <Buoc at={st(10) + 4} out={en(13) - 6} n="3" text="Đứng tên" />
           <Buoc at={st(14) + 4} out={en(14) - 6} n="👣" text="Chỗ đứng" />
+          {/* CANH-MOI: cảnh 15 của bản 2: áp dụng */}
+          <Scene from={st0(15)} to={en0(15)}>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 90, textAlign: 'center', opacity: V(f, st0(15) + 4)}}><H1 size={56}>Áp dụng cho <span style={{color: U.teal}}>việc của bạn</span></H1></div>
+            <div style={{position: 'absolute', left: 420, right: 420, top: 230, display: 'flex', flexDirection: 'column', gap: 24, fontFamily: FONT}}>
+              {([['1', 'Chọn một việc sắp giao', 'trong tuần, đi đủ ba chặng', U.teal, at0(15, 'chọn')], ['2', 'Xác định chỗ đứng', 'bạn đang ở đâu', BLU, at0(15, 'xác')], ['3', 'Ghi một dòng', 'vào nhật ký giao việc', U.teal, at0(15, 'ghi')]] as const).map(([n, t, s2, c, a]) => (
+                <div key={n} style={{opacity: V(f, a), transform: `translateX(${(1 - V(f, a)) * 40}px)`}}><The a={a} c={c} n={n} t={t} s={s2} size={40} ss={30} /></div>
+              ))}
+            </div>
+          </Scene>
           {!mcDebug && <Brand />}
           <PhuDe vo={vo} tl={tl} />
-          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: st(a), to: en(b)}))} />
+          <Chuong list={CHAP.map(([name, a, b]) => ({name, from: name === 'Tự làm' ? st0(15) : st(a), to: en(b)}))} />
         </AbsoluteFill>
       </DebugCtx.Provider>
     </FormatCtx.Provider>
