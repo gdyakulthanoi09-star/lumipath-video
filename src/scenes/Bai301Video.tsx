@@ -13,6 +13,7 @@ import {Chuong, PhuDe, U} from './MoPhong';
 import {H1, Nho, Vien} from './Bai4Video';
 import {S, V} from './Khung';
 import {Bang, BLU, CAM, Dau, RED, TEAL, The, TheTo, TIM} from './Kho';
+import {TuMoi} from './KhungUD';
 import voJ from '../vo301.json';
 import tlJ from '../timeline301.json';
 
@@ -135,6 +136,7 @@ export const Bai301Video: React.FC<VideoProps> = ({mcDebug = false}) => {
             <div style={{position: 'absolute', left: 150, top: 220}}>
               <Bang from={st(8) + 6} w={[640, 980]} size={30} h={80} rows={[['Gặp lỗi', 'Làm'], ["'claude' is not recognized", 'Chưa mở cửa sổ mới: đóng hết, mở lại'], ["'irm' is not recognized", 'Đang ở CMD: mở PowerShell rồi chạy lại'], ['Lỗi SSL/TLS (Windows 10 cũ)', 'Làm theo trang hướng dẫn trong bài'], ['does not support 32-bit Windows', 'Mở nhầm bản (x86): mở bản không có (x86)']]} noi={[[1, 0, at(8, 'claude'), RED], [2, 0, at(8, 'cmd'), RED], [3, 0, at(8, 'windows'), RED], [4, 0, at(8, 'ba'), RED]]} />
             </div>
+            <TuMoi a={at(8, 'thêm')} tu="SSL · x86" nghia="SSL: lớp bảo mật khi tải file · x86: PowerShell 32 bit cho máy cũ, hãy mở bản không có chữ x86" x={150} y={700} w={1620} />
           </Scene>
 
           {/* 9 macOS */}
@@ -210,6 +212,7 @@ export const Bai301Video: React.FC<VideoProps> = ({mcDebug = false}) => {
                 <div key={t} style={{flex: 1, opacity: V(f, a), transform: `translateY(${(1 - V(f, a)) * 24}px)`}}><The a={a} c={c} n={n} t={t} s={s2} size={32} ss={26} /></div>
               ))}
             </div>
+            <TuMoi a={at(13, 'thêm')} tu="Console · API" nghia="Console: trang của Anthropic cho lập trình viên · API: cách phần mềm gọi Claude, tính tiền theo từng lần dùng" x={120} y={740} w={1680} />
           </Scene>
 
           {/* 14 đăng nhập trên trình duyệt */}
@@ -277,7 +280,8 @@ export const Bai301Video: React.FC<VideoProps> = ({mcDebug = false}) => {
               <div style={{flex: 1, opacity: V(f, at(19, 'cách'))}}><The a={at(19, 'cách')} c={TEAL} n="1" t="Login method" s="Phải là tài khoản có gói trả phí" size={34} ss={28} /></div>
               <div style={{flex: 1, opacity: V(f, at(19, 'model'))}}><The a={at(19, 'model')} c={BLU} n="2" t="Model" s="Model đang dùng" size={34} ss={28} /></div>
             </div>
-            <Vien at={at(19, 'áp')} x={960} y={800} c={TIM} size={34}>Trước việc quan trọng: /status, chắc không dùng nhầm Console</Vien>
+            <Vien at={at(19, 'áp')} x={960} y={690} c={TIM} size={34}>Trước việc quan trọng: /status, chắc không dùng nhầm Console</Vien>
+            <TuMoi a={at(19, 'bộ')} tu="Model" nghia="Phiên bản “bộ não” của Claude. Opus, Sonnet, Haiku khác nhau về độ mạnh và tốc độ" x={120} y={770} w={1680} />
           </Scene>
 
           {/* 20 /model, /usage */}
