@@ -1,6 +1,10 @@
 # Kết xuất hình video bài học Lumipath trên máy chủ GitHub (miễn phí cho kho riêng tư trong hạn mức phút mỗi tháng).
 # Mỗi bài chạy trên một máy riêng, song song. Chỉ dựng hình (bai<N>-raw.mp4); trộn giọng, nhạc, tiếng động làm trên
-# máy chủ dự án bằng ket-xuat-may-chu.sh. Dùng máy Windows để biểu tượng cảm xúc và chữ giống hệt máy chủ dự án.
+# máy chủ dự án bằng ket-xuat-may-chu.sh.
+# 13/12/2026: chuyển từ Windows sang Linux (chủ dự án chọn): phút Windows bị tính gấp đôi. Chữ chính tải từ Google Fonts nên
+# giống hệt; Consolas/monospace (khung mã) không có trên Linux nên trỏ sang Inconsolata (hẹp hơn Consolas một chút, không tràn khung);
+# biểu tượng cảm xúc dùng Noto Color Emoji.
+# Ô "khung" (tùy chọn): danh sách số khung, ví dụ 1347,2960 → chỉ chụp ảnh tĩnh các khung đó để thử, không dựng cả video.
 name: ket-xuat
 on:
   workflow_dispatch:
@@ -8,10 +12,14 @@ on:
       bai:
         description: 'Danh sách số bài dạng JSON, ví dụ: [3, 133]'
         required: true
+      khung:
+        description: 'Chỉ chụp ảnh các khung này (thử), ví dụ 1347,2960; để trống = dựng cả video'
+        required: false
+        default: ''
 jobs:
   render:
-    runs-on: windows-latest
-    timeout-minutes: 120
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
@@ -22,14 +30,34 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Phông chữ
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-inconsolata fonts-noto-color-emoji >/dev/null
+          mkdir -p ~/.config/fontconfig
+          cat > ~/.config/fontconfig/fonts.conf <<'EOF'
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+          <fontconfig>
+            <alias binding="same"><family>Consolas</family><prefer><family>Inconsolata</family></prefer></alias>
+            <alias binding="same"><family>monospace</family><prefer><family>Inconsolata</family></prefer></alias>
+          </fontconfig>
+          EOF
+          fc-cache -f >/dev/null
+          fc-match Consolas; fc-match monospace
       - run: npm ci
       - name: Kết xuất
-        shell: bash
         run: |
           mkdir -p out
-          npx remotion render src/index.ts Bai${{ matrix.n }} out/bai${{ matrix.n }}-raw.mp4 --crf=16 --gl=angle --concurrency=2 --log=error
+          if [ -n "${{ inputs.khung }}" ]; then
+            for f in $(echo "${{ inputs.khung }}" | tr ',' ' '); do
+              npx remotion still src/index.ts Bai${{ matrix.n }} out/bai${{ matrix.n }}-$f.png --frame=$f --scale=0.5 --log=error
+            done
+          else
+            npx remotion render src/index.ts Bai${{ matrix.n }} out/bai${{ matrix.n }}-raw.mp4 --crf=16 --gl=swangle --concurrency=2 --log=error
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: hinh-${{ matrix.n }}
-          path: out/bai${{ matrix.n }}-raw.mp4
+          path: out/bai${{ matrix.n }}*
           retention-days: 3
