@@ -69,7 +69,7 @@ export const Bai426Video: React.FC<VideoProps> = ({mcDebug = false}) => {
             <div style={{position: 'absolute', left: 120, top: 270}}><Dau a={at(1, 'đã')} c={BLU} size={34}>🎓 Đã học xong các bài trước của khóa</Dau></div>
             <Hang y={390} gap={24}>
               <Hien a={at(1, 'biết')} flex><The a={at(1, 'biết')} c={TIM} n="🌐" t="Website thật cho công việc của bạn" s="Từ đầu tới lúc gửi link cho khách" size={30} ss={24} style={{minHeight: 140}} /></Hien>
-              <Hien a={at(1, 'chia')} flex><The a={at(1, 'chia')} c={TEAL} n="📅" t="Chia 3–4 buổi" size={30} style={{minHeight: 140}} /></Hien>
+              <Hien a={at(1, 'chia')} flex><The a={at(1, 'chia')} c={TEAL} n="🗓️" t="Chia 3–4 buổi" size={30} style={{minHeight: 140}} /></Hien>
             </Hang>
             <Vien at={at(1, 'bài')} x={960} y={620} c={CAM} size={30}>Không bắt buộc, nhưng là cách tốt nhất biến điều đã học thành kỹ năng</Vien>
           </Scene>

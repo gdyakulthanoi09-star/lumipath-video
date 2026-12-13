@@ -75,7 +75,7 @@ export const Bai316Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           <Scene from={st(5)} to={en(5)}>
             <Tieu a={st(5) + 4} nho="Cần nhớ" lon="Gia hạn và gói Hobby" />
             <Cot x={160} y={210} w={1600} gap={18}>
-              <Hien a={at(5, 'đặt')}><The a={at(5, 'đặt')} c={RED} n="📅" t="Đặt lịch gia hạn: hết hạn là mất địa chỉ" size={34} /></Hien>
+              <Hien a={at(5, 'đặt')}><The a={at(5, 'đặt')} c={RED} n="🗓️" t="Đặt lịch gia hạn: hết hạn là mất địa chỉ" size={34} /></Hien>
               <Hien a={at(5, 'gói')}><The a={at(5, 'gói')} c={BLU} n="i" t="Gói Hobby của Vercel cho gắn tên miền riêng" s="Vẫn chỉ dùng cá nhân, phi thương mại" size={34} ss={28} /></Hien>
             </Cot>
           </Scene>
@@ -207,7 +207,7 @@ export const Bai316Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           {/* 18 mẹo */}
           <Scene from={st(18)} to={en(18)}>
             <Giua a={st(18) + 4}>Ba <span style={{color: TEAL}}>mẹo</span></Giua>
-            {([['📅', 'Đứng tên bạn, đặt lịch gia hạn', 'Hết hạn là mất địa chỉ', TEAL, at(18, 'tên')], ['🔁', 'Cập nhật Site URL, Redirect URLs', 'Ngay sau khi gắn', BLU, at(18, 'cập')], ['🛡️', 'Không riêng tư hơn', 'Đăng nhập và RLS mới chặn', TIM, at(18, 'và', 1)]] as const).map(([e, t, s2, c, a], i) => (
+            {([['🗓️', 'Đứng tên bạn, đặt lịch gia hạn', 'Hết hạn là mất địa chỉ', TEAL, at(18, 'tên')], ['🔁', 'Cập nhật Site URL, Redirect URLs', 'Ngay sau khi gắn', BLU, at(18, 'cập')], ['🛡️', 'Không riêng tư hơn', 'Đăng nhập và RLS mới chặn', TIM, at(18, 'và', 1)]] as const).map(([e, t, s2, c, a], i) => (
               <TheTo key={t} x={120 + i * 570} y={220} w={540} h={460} from={st(18) + 4} a={a} c={c} e={e} t={t} s={s2} size={38} es={84} />
             ))}
           </Scene>

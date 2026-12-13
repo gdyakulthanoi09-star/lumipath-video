@@ -171,7 +171,7 @@ export const Bai223Video: React.FC<VideoProps> = ({mcDebug = false}) => {
             <Tieu a={st(7) + 4} nho="Prompt" lon="Hai công cụ chỉ đọc" />
             <Hang x={120} y={210} gap={16}>
               <Hien a={at(7, 'tìm')} flex><The a={at(7, 'tìm')} c={BLU} n="🔎" t="tim_khach(q)" s="Tối đa 10 khách · số đã che dạng 0900***101" size={30} ss={22} style={{minHeight: 130}} /></Hien>
-              <Hien a={at(7, 'việc')} flex><The a={at(7, 'việc')} c={TEAL} n="📅" t="viec_hom_nay()" s="Đến hạn hoặc quá hạn · giờ Việt Nam (UTC+7)" size={30} ss={22} style={{minHeight: 130}} /></Hien>
+              <Hien a={at(7, 'việc')} flex><The a={at(7, 'việc')} c={TEAL} n="🗓️" t="viec_hom_nay()" s="Đến hạn hoặc quá hạn · giờ Việt Nam (UTC+7)" size={30} ss={22} style={{minHeight: 130}} /></Hien>
             </Hang>
             <Cot x={120} y={375} w={1680} gap={10}>
               {hang(at(7, 'không'), RED, '✗', 'Không thư viện ngoài · không đọc data/that')}

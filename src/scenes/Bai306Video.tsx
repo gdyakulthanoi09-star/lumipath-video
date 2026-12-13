@@ -66,7 +66,7 @@ export const Bai306Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           <Scene from={st(5)} to={en(5)}>
             <Giua a={st(5) + 4}>Nghi ngờ <span style={{color: RED}}>đúng chỗ</span></Giua>
             <div style={{position: 'absolute', left: 160, right: 160, top: 230, display: 'flex', flexWrap: 'wrap', gap: 22, justifyContent: 'center'}}>
-              {([['🏷️', 'Tên riêng', at(5, 'tên')], ['📍', 'Nơi chốn', at(5, 'nơi')], ['📅', 'Năm tháng', at(5, 'năm')], ['🔢', 'Con số', at(5, 'con')], ['🔗', 'Đường link', at(5, 'đường')], ['🩺', 'Lời khuyên sức khỏe', at(5, 'lời')], ['⚠️', 'Chỗ lẽ ra có cảnh báo', at(5, 'chỗ', 2)]] as const).map(([e, t, a], i) => (
+              {([['🏷️', 'Tên riêng', at(5, 'tên')], ['📍', 'Nơi chốn', at(5, 'nơi')], ['🗓️', 'Năm tháng', at(5, 'năm')], ['🔢', 'Con số', at(5, 'con')], ['🔗', 'Đường link', at(5, 'đường')], ['🩺', 'Lời khuyên sức khỏe', at(5, 'lời')], ['⚠️', 'Chỗ lẽ ra có cảnh báo', at(5, 'chỗ', 2)]] as const).map(([e, t, a], i) => (
                 <div key={t} style={{...card, padding: '22px 30px', borderBottom: `8px solid ${i === 6 ? RED : ACC[i % ACC.length]}`, opacity: V(f, a), transform: `scale(${0.9 + 0.1 * V(f, a)})`, fontSize: 38, fontWeight: 700, color: U.ink}}>{e} {t}</div>
               ))}
             </div>

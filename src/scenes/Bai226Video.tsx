@@ -160,7 +160,7 @@ export const Bai226Video: React.FC<VideoProps> = ({mcDebug = false}) => {
                 {hang(at(11, 'chưa', 1), TEAL, '✓', 'Chưa sửa file nào trong repo')}
               </> : f < st(13) ? <>
                 {hang(at(12, 'kế'), TEAL, '+', 'Module mới discount.js', 'Giảm trên tiền hàng sau combo · Math.round')}
-                {hang(at(12, 'so'), BLU, '📅', 'So hạn bằng toDateString có sẵn')}
+                {hang(at(12, 'so'), BLU, '🗓️', 'So hạn bằng toDateString có sẵn')}
                 {hang(at(12, 'thứ'), TIM, '1', 'Thứ tự: viết test trước')}
                 {hang(at(12, 'rủi'), RED, '!', 'Rủi ro: phá test cũ, đơn ghi dở, lệch 7 giờ')}
               </> : <>

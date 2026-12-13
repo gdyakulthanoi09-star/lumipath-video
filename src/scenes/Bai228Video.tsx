@@ -223,7 +223,7 @@ export const Bai228Video: React.FC<VideoProps> = ({mcDebug = false}) => {
             <Cot x={120} y={210} w={1680} gap={12}>
               {hang(at(16, 'không'), CAM, '🖥', 'Không thấy giao diện', 'Ảnh chụp dán vào · Playwright tự mở trang (bài MCP)')}
               {hang(at(16, 'chọn'), BLU, '⚖', 'Chọn giải pháp vội: dữ liệu, bảo mật, tiền', 'Chế độ Plan: 2 phương án, mỗi phương án 2 nhược điểm, đề xuất 1')}
-              {hang(at(16, 'kiến'), TIM, '📅', 'Kiến thức cũ', '“Tùy chọn này có trong tài liệu bản hiện hành không, link nào?”')}
+              {hang(at(16, 'kiến'), TIM, '🗓️', 'Kiến thức cũ', '“Tùy chọn này có trong tài liệu bản hiện hành không, link nào?”')}
             </Cot>
           </Scene>
 

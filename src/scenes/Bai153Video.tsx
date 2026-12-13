@@ -78,7 +78,7 @@ export const Bai153Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           {/* 3 gói, tín dụng */}
           <Scene from={st(3)} to={en(3)}>
             <div style={{position: 'absolute', left: 0, right: 0, top: 90, textAlign: 'center', opacity: V(f, st(3) + 4)}}><H1 size={52}>Ai dùng được, <span style={{color: CAM}}>tốn bao nhiêu</span></H1></div>
-            <TheTo x={200} y={230} w={720} h={420} from={st(3) + 6} a={at(3, 'gói')} c={BLU} e="📅" t="Từ 10/12/2026" s="Gói Pro, Max, Ultra, Team" size={42} es={110} />
+            <TheTo x={200} y={230} w={720} h={420} from={st(3) + 6} a={at(3, 'gói')} c={BLU} e="🗓️" t="Từ 10/12/2026" s="Gói Pro, Max, Ultra, Team" size={42} es={110} />
             <TheTo x={1000} y={230} w={720} h={420} from={st(3) + 10} a={at(3, 'trăm')} c={TEAL} e="🎟️" t="500 USD mỗi tuần" s="Tín dụng riêng cho Duet, đến 08/01/2027" size={42} es={110} />
             <Vien at={at(3, 'trừ')} x={960} y={740} c={TEAL} size={38}>Không trừ vào hạn mức 5 giờ và hạn mức tuần</Vien>
             <TuMoi a={at(3, 'anthropic')} tu="Tín dụng (credit)" nghia="Khoản Anthropic cho dùng thử, Duet tiêu vào đó trước" x={1440} y={735} w={440} />
