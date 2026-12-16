@@ -45,7 +45,7 @@ export const Bai201Video: React.FC<VideoProps> = ({mcDebug = false}) => {
           {/* 1 lời hứa */}
           <Scene from={0} to={en(1)} noIn>
             <div style={{position: 'absolute', left: 120, top: 80, opacity: V(f, 4)}}><Nho size={28}>Bài 1 · Thực chiến lập trình với Claude Code</Nho><H1 size={60}>Giới thiệu khóa học</H1></div>
-            <div style={{position: 'absolute', left: 120, top: 270}}><Dau a={at(1, 'lập')} c={BLU} size={34}>👩‍💻 Lập trình viên, trưởng nhóm kỹ thuật</Dau></div>
+            <div style={{position: 'absolute', left: 120, top: 270}}><Dau a={at(1, 'mọi')} c={BLU} size={34}>🙋 Mọi người, kể cả người chưa biết code</Dau></div>
             <Hang y={390} gap={24}>
               {([['📚', 'Khóa này dạy gì'], ['🗺️', 'Đi theo lộ trình nào'], ['🎒', 'Cần chuẩn bị gì']] as const).map(([e, t], i) => (
                 <Hien key={t} a={at(1, 'sau') + i * 14} flex><The a={at(1, 'sau') + i * 14} c={ACC[i]} n={e} t={t} size={34} style={{minHeight: 130}} /></Hien>
@@ -182,7 +182,7 @@ export const Bai201Video: React.FC<VideoProps> = ({mcDebug = false}) => {
             </Hang>
             <div style={{position: 'absolute', left: 120, top: 430, width: 1680, opacity: V(f, at(16, 'xếp'))}}><div style={{...card, padding: '22px 30px', borderLeft: `10px solid ${TIM}`, fontFamily: FONT, fontSize: 26, lineHeight: 1.5, color: U.ink}}>
               <Nho size={22} c={TIM}>Prompt mẫu trong bài</Nho>
-              Tôi là lập trình viên [ngôn ngữ, framework], làm dự án [mô tả ngắn]. Đây là những việc tôi làm mỗi tuần: [liệt kê 5–8 việc]. Xếp các việc theo 2 tiêu chí: tốn thời gian bao nhiêu, kết quả kiểm tra tự động được không. Chọn 3 việc nên giao cho Claude Code trước…
+              Tôi đang làm dự án [mô tả ngắn: website bán hàng, công cụ quản lý đơn, báo cáo tự động…]. Đây là những việc tôi làm mỗi tuần: [liệt kê 5–8 việc]. Xếp các việc theo 2 tiêu chí: tốn thời gian bao nhiêu, kết quả kiểm tra tự động được không. Chọn 3 việc nên giao cho Claude Code trước…
             </div></div>
           </Scene>
 
